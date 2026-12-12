@@ -6,10 +6,10 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/william-franco/hotel-reservation/internal/common/config"
-	"github.com/william-franco/hotel-reservation/internal/common/database"
-	appmiddleware "github.com/william-franco/hotel-reservation/internal/common/middleware"
-	"github.com/william-franco/hotel-reservation/internal/common/router"
+	"github.com/william-franco/hotel-reservation/internal/app"
+	"github.com/william-franco/hotel-reservation/internal/infrastructure/config"
+	"github.com/william-franco/hotel-reservation/internal/infrastructure/database"
+	appmiddleware "github.com/william-franco/hotel-reservation/internal/infrastructure/http/middleware"
 )
 
 // @title           Hotel Reservation Go API
@@ -46,7 +46,7 @@ func main() {
 	addr := fmt.Sprintf(":%s", port)
 	logger := appmiddleware.NewLogger()
 	logger.Info("server start", slog.String("addr", addr), slog.String("db", dbPath))
-	if err := http.ListenAndServe(addr, router.New(db)); err != nil {
+	if err := http.ListenAndServe(addr, app.BuildRouter(db)); err != nil {
 		logger.Error("server stopped", slog.Any("err", err))
 		os.Exit(1)
 	}

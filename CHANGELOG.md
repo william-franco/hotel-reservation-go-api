@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## 2026-12-12
+
+- Commit: Restructure into Clean Architecture layers.
+  - Removed feature-first layout; added `domain`, `ports`, `application` (including `dates.go`), `infrastructure`, and `internal/app/wire.go`; README and ARCH.md aligned.
+
 ## 2026-12-06
 
 - Commit: Added Hotel Reservation Go API with rooms and date-range bookings.

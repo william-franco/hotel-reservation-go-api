@@ -2,7 +2,7 @@
 
 REST API with **admin** individual room catalog, **client** date-range reservations (`check_in`, `check_out`, nightly pricing), ViaCEP, and reservation history. Port **8093**.
 
-See [CHANGELOG.md](CHANGELOG.md) for release history.
+See [CHANGELOG.md](CHANGELOG.md) for release history. Project layout: [ARCH.md](ARCH.md) (Clean Architecture).
 
 ## Run Project
 
@@ -74,31 +74,14 @@ make smoke
 
 ```mermaid
 flowchart TB
-  subgraph common["internal/common"]
-    Router[router.New]
-    DB[database.Open]
-    MW[middleware]
-    Router --> MW
-    Router --> DB
-  end
-  Router --> HealthH[health.handler]
-  Router --> AuthH[auth.handler]
-  Router --> AddressH[address.handler]
-  Router --> RoomsH[rooms.handler]
-  Router --> ReservationsH[reservations.handler]
-  Router --> ClientsH[clients.handler]
-  AuthH --> AuthSvc[auth.service]
-  AuthSvc --> AuthRepo[auth.repository]
-  RoomsH --> RoomsSvc[rooms.service]
-  RoomsSvc --> RoomsRepo[rooms.repository]
-  ReservationsH --> ReservationsSvc[reservations.service]
-  ReservationsSvc --> ReservationsRepo[reservations.repository]
-  ReservationsSvc --> RoomsRepo
-  ClientsH --> ClientsSvc[clients.service]
-  ClientsSvc --> AuthRepo
-  AuthRepo --> SQLite[(SQLite)]
-  RoomsRepo --> SQLite
-  ReservationsRepo --> SQLite
+  main[cmd/api main] --> wire[app.BuildRouter]
+  wire --> HTTP[infrastructure/http]
+  HTTP --> App[application]
+  App --> Ports[ports]
+  App --> Domain[domain]
+  wire --> Persist[infrastructure/persistence]
+  Persist --> Ports
+  Persist --> SQLite[(SQLite)]
 ```
 
 ## Stack
@@ -116,46 +99,27 @@ flowchart TB
 
 ## Architecture
 
-Feature-first MVC: HTTP handlers are thin controllers; services hold use cases; repositories execute SQL against SQLite via `internal/common/database`. DTOs and domain models live per feature under `internal/features/*/`. Shared config, middleware, ViaCEP client, HTTP helpers, and router wiring sit in `internal/common/`. Reservation date logic (`ParseDate`, `NightsBetween`) lives in `internal/features/reservations/service`.
+Clean Architecture em camadas: **domain** (entidades e regras), **ports** (contratos), **application** (casos de uso e DTOs, incluindo `ParseDate` / `NightsBetween` em `dates.go`), **infrastructure** (SQLite, HTTP, JWT, ViaCEP). A composição fica em `internal/app/wire.go`; o router só registra handlers já montados. Detalhes em [ARCH.md](ARCH.md).
 
 ```
 internal/
-├── common/
-│   ├── config/
-│   ├── database/
-│   ├── httputil/
-│   ├── integration/viacep/
-│   ├── middleware/
-│   └── router/
-└── features/
-    ├── address/
-    │   ├── dto/
-    │   └── handler/
+├── domain/
+├── ports/
+├── application/
+│   └── dto/
+├── app/
+│   └── wire.go
+└── infrastructure/
+    ├── config/
+    ├── database/
+    ├── persistence/
     ├── auth/
-    │   ├── dto/
-    │   ├── handler/
-    │   ├── model/
-    │   ├── repository/
-    │   └── service/
-    ├── clients/
-    │   ├── dto/
-    │   ├── handler/
-    │   └── service/
-    ├── health/
-    │   ├── dto/
-    │   └── handler/
-    ├── reservations/
-    │   ├── dto/
-    │   ├── handler/
-    │   ├── model/
-    │   ├── repository/
-    │   └── service/
-    └── rooms/
-        ├── dto/
+    ├── external/viacep/
+    └── http/
         ├── handler/
-        ├── model/
-        ├── repository/
-        └── service/
+        ├── router/
+        ├── middleware/
+        └── httputil/
 ```
 
 ## Commits
