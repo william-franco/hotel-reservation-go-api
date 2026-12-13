@@ -8,12 +8,12 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/william-franco/hotel-reservation/internal/application"
-	"github.com/william-franco/hotel-reservation/internal/application/dto"
-	"github.com/william-franco/hotel-reservation/internal/domain"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/database"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/http/httputil"
-	appmiddleware "github.com/william-franco/hotel-reservation/internal/infrastructure/http/middleware"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application/dto"
+	"github.com/william-franco/hotel-reservation-go-api/internal/domain"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/database"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/httputil"
+	appmiddleware "github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/middleware"
 )
 
 type ReservationsHandler struct {

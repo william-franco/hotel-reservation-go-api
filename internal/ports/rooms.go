@@ -3,7 +3,7 @@ package ports
 import (
 	"context"
 
-	"github.com/william-franco/hotel-reservation/internal/domain"
+	"github.com/william-franco/hotel-reservation-go-api/internal/domain"
 )
 
 // RoomRepository persists rooms.

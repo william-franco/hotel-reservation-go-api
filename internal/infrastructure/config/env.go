@@ -15,7 +15,7 @@ func DBPath() string {
 	if p := strings.TrimSpace(os.Getenv("DB_PATH")); p != "" {
 		return p
 	}
-	return "./data/hotel-reservation.db"
+	return "./data/hotel-reservation-go-api.db"
 }
 
 // JWTSecret returns the signing secret (dev default only in development).

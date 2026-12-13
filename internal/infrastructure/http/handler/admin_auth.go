@@ -5,10 +5,10 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/william-franco/hotel-reservation/internal/application"
-	"github.com/william-franco/hotel-reservation/internal/application/dto"
-	"github.com/william-franco/hotel-reservation/internal/domain"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/http/httputil"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application/dto"
+	"github.com/william-franco/hotel-reservation-go-api/internal/domain"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/httputil"
 )
 
 // AdminAuthHandler serves admin login.

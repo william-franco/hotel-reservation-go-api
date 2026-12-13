@@ -3,8 +3,8 @@ package application
 import (
 	"errors"
 
-	"github.com/william-franco/hotel-reservation/internal/application/dto"
-	"github.com/william-franco/hotel-reservation/internal/ports"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application/dto"
+	"github.com/william-franco/hotel-reservation-go-api/internal/ports"
 )
 
 // AddressService resolves CEP to address JSON.

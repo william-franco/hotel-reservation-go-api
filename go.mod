@@ -1,4 +1,4 @@
-module github.com/william-franco/hotel-reservation
+module github.com/william-franco/hotel-reservation-go-api
 
 go 1.23.0
 

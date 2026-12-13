@@ -3,14 +3,14 @@ package app
 import (
 	"net/http"
 
-	"github.com/william-franco/hotel-reservation/internal/application"
-	infraauth "github.com/william-franco/hotel-reservation/internal/infrastructure/auth"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/database"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/external/viacep"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/http/handler"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/http/router"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/persistence"
-	"github.com/william-franco/hotel-reservation/internal/ports"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application"
+	infraauth "github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/auth"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/database"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/external/viacep"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/handler"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/router"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/persistence"
+	"github.com/william-franco/hotel-reservation-go-api/internal/ports"
 )
 
 // BuildRouter wires dependencies and returns the HTTP handler.

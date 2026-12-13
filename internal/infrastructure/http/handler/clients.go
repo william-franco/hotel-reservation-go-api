@@ -4,10 +4,10 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/william-franco/hotel-reservation/internal/application"
-	"github.com/william-franco/hotel-reservation/internal/application/dto"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/http/httputil"
-	appmiddleware "github.com/william-franco/hotel-reservation/internal/infrastructure/http/middleware"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application/dto"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/httputil"
+	appmiddleware "github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/middleware"
 )
 
 var (

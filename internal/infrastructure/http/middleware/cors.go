@@ -7,7 +7,7 @@ import (
 
 	"github.com/go-chi/cors"
 
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/config"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/config"
 )
 
 func parseOrigins(s string) []string {

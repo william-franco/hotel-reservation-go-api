@@ -4,11 +4,11 @@ import (
 	"context"
 	"testing"
 
-	"github.com/william-franco/hotel-reservation/internal/application/dto"
-	infraauth "github.com/william-franco/hotel-reservation/internal/infrastructure/auth"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/database"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/persistence"
-	"github.com/william-franco/hotel-reservation/internal/ports"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application/dto"
+	infraauth "github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/auth"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/database"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/persistence"
+	"github.com/william-franco/hotel-reservation-go-api/internal/ports"
 )
 
 type mockCEP struct{}

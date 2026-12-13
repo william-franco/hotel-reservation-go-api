@@ -6,8 +6,8 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/config"
-	"github.com/william-franco/hotel-reservation/internal/ports"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/config"
+	"github.com/william-franco/hotel-reservation-go-api/internal/ports"
 )
 
 // JWTIssuer signs access tokens with HS256.

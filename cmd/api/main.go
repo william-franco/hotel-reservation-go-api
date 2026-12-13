@@ -6,10 +6,10 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/william-franco/hotel-reservation/internal/app"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/config"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/database"
-	appmiddleware "github.com/william-franco/hotel-reservation/internal/infrastructure/http/middleware"
+	"github.com/william-franco/hotel-reservation-go-api/internal/app"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/config"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/database"
+	appmiddleware "github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/middleware"
 )
 
 // @title           Hotel Reservation Go API
@@ -18,7 +18,7 @@ import (
 // @termsOfService  http://swagger.io/terms/
 
 // @contact.name   API Support
-// @contact.url    https://github.com/william-franco/hotel-reservation
+// @contact.url    https://github.com/william-franco/hotel-reservation-go-api
 
 // @license.name  MIT
 // @license.url   https://opensource.org/licenses/MIT

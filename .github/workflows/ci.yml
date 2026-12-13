@@ -43,7 +43,7 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v5
-      - run: docker build -t hotel-reservation:ci .
+      - run: docker build -t hotel-reservation-go-api:ci .
       - run: |
           docker run -d --rm -p 8093:8080 \
             -e APP_ENV=development \
@@ -51,15 +51,15 @@ jobs:
             -e JWT_SECRET=ci-secret \
             -e ADMIN_EMAIL=admin@ci.test \
             -e ADMIN_PASSWORD=ciadmin123456 \
-            -e DB_PATH=/tmp/hotel-reservation.db \
-            --name hotel-reservation-ci hotel-reservation:ci
+            -e DB_PATH=/tmp/hotel-reservation-go-api.db \
+            --name hotel-reservation-go-api-ci hotel-reservation-go-api:ci
           for i in $(seq 1 30); do
             curl -sf http://localhost:8093/health && break
             sleep 1
           done
           curl -sf http://localhost:8093/health
           bash scripts/e2e-smoke.sh
-          docker stop hotel-reservation-ci
+          docker stop hotel-reservation-go-api-ci
         env:
           BASE_URL: http://localhost:8093
           ADMIN_EMAIL: admin@ci.test

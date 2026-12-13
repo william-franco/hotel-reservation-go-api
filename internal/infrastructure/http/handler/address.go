@@ -6,9 +6,9 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/william-franco/hotel-reservation/internal/application"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/http/httputil"
-	"github.com/william-franco/hotel-reservation/internal/ports"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/httputil"
+	"github.com/william-franco/hotel-reservation-go-api/internal/ports"
 )
 
 // AddressHandler serves CEP lookup.

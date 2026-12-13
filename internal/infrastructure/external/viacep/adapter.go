@@ -3,7 +3,7 @@ package viacep
 import (
 	"errors"
 
-	"github.com/william-franco/hotel-reservation/internal/ports"
+	"github.com/william-franco/hotel-reservation-go-api/internal/ports"
 )
 
 // Adapter implements ports.AddressLookup using ViaCEP.

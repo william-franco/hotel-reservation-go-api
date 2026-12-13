@@ -22,7 +22,7 @@ func TestIsDevelopment(t *testing.T) {
 
 func TestDBPath_Default(t *testing.T) {
 	t.Setenv("DB_PATH", "")
-	if got := DBPath(); got != "./data/hotel-reservation.db" {
+	if got := DBPath(); got != "./data/hotel-reservation-go-api.db" {
 		t.Fatalf("got %q", got)
 	}
 }

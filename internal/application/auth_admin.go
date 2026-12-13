@@ -7,9 +7,9 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/william-franco/hotel-reservation/internal/application/dto"
-	"github.com/william-franco/hotel-reservation/internal/domain"
-	"github.com/william-franco/hotel-reservation/internal/ports"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application/dto"
+	"github.com/william-franco/hotel-reservation-go-api/internal/domain"
+	"github.com/william-franco/hotel-reservation-go-api/internal/ports"
 )
 
 // AdminAuthService handles admin login.

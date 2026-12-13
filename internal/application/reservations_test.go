@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/william-franco/hotel-reservation/internal/application/dto"
-	"github.com/william-franco/hotel-reservation/internal/domain"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/database"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/persistence"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application/dto"
+	"github.com/william-franco/hotel-reservation-go-api/internal/domain"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/database"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/persistence"
 )
 
 func TestReservations_OverlapAndPricing(t *testing.T) {

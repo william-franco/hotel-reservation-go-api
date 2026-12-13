@@ -3,18 +3,18 @@ package handler
 import (
 	"encoding/json"
 	"errors"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/http/httputil"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/httputil"
 	"net/http"
 
 	"strconv"
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/william-franco/hotel-reservation/internal/application"
-	"github.com/william-franco/hotel-reservation/internal/application/dto"
-	"github.com/william-franco/hotel-reservation/internal/domain"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/database"
-	appmiddleware "github.com/william-franco/hotel-reservation/internal/infrastructure/http/middleware"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application/dto"
+	"github.com/william-franco/hotel-reservation-go-api/internal/domain"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/database"
+	appmiddleware "github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/middleware"
 )
 
 type RoomsHandler struct {

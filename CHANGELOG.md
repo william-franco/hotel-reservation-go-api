@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## 2026-12-12
 
+- Commit: Renamed project to hotel-reservation-go-api.
+  - Updated Go module path, imports, Swagger metadata and definition names, Docker/CI image and container names, and default SQLite filename to match the repository name.
+
 - Commit: Restructure into Clean Architecture layers.
   - Removed feature-first layout; added `domain`, `ports`, `application` (including `dates.go`), `infrastructure`, and `internal/app/wire.go`; README and ARCH.md aligned.
 

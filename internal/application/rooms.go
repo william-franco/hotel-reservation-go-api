@@ -6,11 +6,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/william-franco/hotel-reservation/internal/ports"
+	"github.com/william-franco/hotel-reservation-go-api/internal/ports"
 
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/database"
-	"github.com/william-franco/hotel-reservation/internal/application/dto"
-	"github.com/william-franco/hotel-reservation/internal/domain"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/database"
+	"github.com/william-franco/hotel-reservation-go-api/internal/application/dto"
+	"github.com/william-franco/hotel-reservation-go-api/internal/domain"
 )
 
 // RoomsService handles room catalog use cases.

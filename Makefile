@@ -17,7 +17,7 @@ build:
 	go build -o bin/api ./cmd/api
 
 docker-build:
-	docker build -t hotel-reservation:local .
+	docker build -t hotel-reservation-go-api:local .
 
 smoke:
 	BASE_URL=$(BASE_URL) bash scripts/e2e-smoke.sh

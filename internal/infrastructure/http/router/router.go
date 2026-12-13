@@ -7,11 +7,11 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	httpSwagger "github.com/swaggo/http-swagger/v2"
 
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/config"
-	"github.com/william-franco/hotel-reservation/internal/infrastructure/http/handler"
-	appmiddleware "github.com/william-franco/hotel-reservation/internal/infrastructure/http/middleware"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/config"
+	"github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/handler"
+	appmiddleware "github.com/william-franco/hotel-reservation-go-api/internal/infrastructure/http/middleware"
 
-	_ "github.com/william-franco/hotel-reservation/docs"
+	_ "github.com/william-franco/hotel-reservation-go-api/docs"
 )
 
 // Handlers groups HTTP handlers for routing.

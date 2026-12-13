@@ -2,6 +2,8 @@
 
 REST API with **admin** individual room catalog, **client** date-range reservations (`check_in`, `check_out`, nightly pricing), ViaCEP, and reservation history. Port **8093**.
 
+Repository: [github.com/william-franco/hotel-reservation-go-api](https://github.com/william-franco/hotel-reservation-go-api). Go module path matches the repo name.
+
 See [CHANGELOG.md](CHANGELOG.md) for release history. Project layout: [ARCH.md](ARCH.md) (Clean Architecture).
 
 ## Run Project
@@ -10,7 +12,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release history. Project layout: [ARCH.md](
 APP_ENV=development JWT_SECRET=dev ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD=admin123456 go run ./cmd/api
 ```
 
-Default port is `8080`. SQLite defaults to `./data/hotel-reservation.db` (`DB_PATH`).
+Default port is `8080`. SQLite defaults to `./data/hotel-reservation-go-api.db` (`DB_PATH`).
 
 ## API (`/api/v1`)
 
