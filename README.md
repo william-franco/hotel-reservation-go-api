@@ -4,7 +4,9 @@ REST API with **admin** individual room catalog, **client** date-range reservati
 
 Repository: [github.com/william-franco/hotel-reservation-go-api](https://github.com/william-franco/hotel-reservation-go-api). Go module path matches the repo name.
 
-See [CHANGELOG.md](CHANGELOG.md) for release history. Project layout: [ARCH.md](ARCH.md) (Clean Architecture).
+See [CHANGELOG.md](CHANGELOG.md) for release history. Project layout: see **Structure** and **Architecture** below.
+
+REST request examples: [JSON.md](JSON.md).
 
 ## Run Project
 
@@ -101,7 +103,7 @@ flowchart TB
 
 ## Architecture
 
-Clean Architecture em camadas: **domain** (entidades e regras), **ports** (contratos), **application** (casos de uso e DTOs, incluindo `ParseDate` / `NightsBetween` em `dates.go`), **infrastructure** (SQLite, HTTP, JWT, ViaCEP). A composição fica em `internal/app/wire.go`; o router só registra handlers já montados. Detalhes em [ARCH.md](ARCH.md).
+Clean Architecture em camadas: **domain** (entidades e regras), **ports** (contratos), **application** (casos de uso e DTOs, incluindo `ParseDate` / `NightsBetween` em `dates.go`), **infrastructure** (SQLite, HTTP, JWT, ViaCEP). A composição fica em `internal/app/wire.go`; o router só registra handlers já montados.
 
 ```
 internal/
