@@ -1,11 +1,5 @@
 basePath: /api/v1
 definitions:
-  github_com_william-franco_hotel-reservation-go-api_internal_infrastructure_http_httputil.ErrorResponse:
-    properties:
-      error:
-        example: invalid request
-        type: string
-    type: object
   github_com_william-franco_hotel-reservation-go-api_internal_application_dto.AddressResponse:
     properties:
       cep:
@@ -30,54 +24,6 @@ definitions:
         type: string
       user:
         $ref: '#/definitions/github_com_william-franco_hotel-reservation-go-api_internal_application_dto.UserProfile'
-    type: object
-  github_com_william-franco_hotel-reservation-go-api_internal_application_dto.ClientRegisterRequest:
-    properties:
-      cep:
-        example: "01310100"
-        type: string
-      complement:
-        example: Apto 12
-        type: string
-      email:
-        example: ana@example.com
-        type: string
-      name:
-        example: Ana Silva
-        type: string
-      number:
-        example: "100"
-        type: string
-      password:
-        example: secret123
-        type: string
-      phone:
-        example: "+5511999999999"
-        type: string
-    type: object
-  github_com_william-franco_hotel-reservation-go-api_internal_application_dto.LoginRequest:
-    properties:
-      email:
-        example: ana@example.com
-        type: string
-      password:
-        example: secret123
-        type: string
-    type: object
-  github_com_william-franco_hotel-reservation-go-api_internal_application_dto.UserProfile:
-    properties:
-      created_at:
-        example: "2026-01-01T00:00:00Z"
-        type: string
-      email:
-        example: ana@example.com
-        type: string
-      id:
-        example: 1
-        type: integer
-      name:
-        example: Ana Silva
-        type: string
     type: object
   github_com_william-franco_hotel-reservation-go-api_internal_application_dto.ClientProfileResponse:
     properties:
@@ -106,10 +52,28 @@ definitions:
       street:
         type: string
     type: object
-  github_com_william-franco_hotel-reservation-go-api_internal_application_dto.HealthResponse:
+  github_com_william-franco_hotel-reservation-go-api_internal_application_dto.ClientRegisterRequest:
     properties:
-      status:
-        example: ok
+      cep:
+        example: "01310100"
+        type: string
+      complement:
+        example: Apto 12
+        type: string
+      email:
+        example: ana@example.com
+        type: string
+      name:
+        example: Ana Silva
+        type: string
+      number:
+        example: "100"
+        type: string
+      password:
+        example: secret123
+        type: string
+      phone:
+        example: "+5511999999999"
         type: string
     type: object
   github_com_william-franco_hotel-reservation-go-api_internal_application_dto.CreateReservationRequest:
@@ -123,6 +87,35 @@ definitions:
       room_id:
         example: 1
         type: integer
+    type: object
+  github_com_william-franco_hotel-reservation-go-api_internal_application_dto.CreateRoomRequest:
+    properties:
+      bed_count:
+        example: 2
+        type: integer
+      description:
+        type: string
+      nightly_price_cents:
+        example: 15000
+        type: integer
+      room_number:
+        example: "101"
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation-go-api_internal_application_dto.HealthResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation-go-api_internal_application_dto.LoginRequest:
+    properties:
+      email:
+        example: ana@example.com
+        type: string
+      password:
+        example: secret123
+        type: string
     type: object
   github_com_william-franco_hotel-reservation-go-api_internal_application_dto.ReservationListResponse:
     properties:
@@ -154,20 +147,6 @@ definitions:
       total_price_cents:
         type: integer
       updated_at:
-        type: string
-    type: object
-  github_com_william-franco_hotel-reservation-go-api_internal_application_dto.CreateRoomRequest:
-    properties:
-      bed_count:
-        example: 2
-        type: integer
-      description:
-        type: string
-      nightly_price_cents:
-        example: 15000
-        type: integer
-      room_number:
-        example: "101"
         type: string
     type: object
   github_com_william-franco_hotel-reservation-go-api_internal_application_dto.RoomListResponse:
@@ -209,6 +188,27 @@ definitions:
       nightly_price_cents:
         type: integer
       room_number:
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation-go-api_internal_application_dto.UserProfile:
+    properties:
+      created_at:
+        example: "2026-01-01T00:00:00Z"
+        type: string
+      email:
+        example: ana@example.com
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Ana Silva
+        type: string
+    type: object
+  github_com_william-franco_hotel-reservation-go-api_internal_infrastructure_http_httputil.ErrorResponse:
+    properties:
+      error:
+        example: invalid request
         type: string
     type: object
 host: localhost:8093

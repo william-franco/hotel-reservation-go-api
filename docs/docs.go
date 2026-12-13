@@ -498,15 +498,6 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "github_com_william-franco_hotel-reservation-go-api_internal_infrastructure_http_httputil.ErrorResponse": {
-            "type": "object",
-            "properties": {
-                "error": {
-                    "type": "string",
-                    "example": "invalid request"
-                }
-            }
-        },
         "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.AddressResponse": {
             "type": "object",
             "properties": {
@@ -541,73 +532,6 @@ const docTemplate = `{
                 },
                 "user": {
                     "$ref": "#/definitions/github_com_william-franco_hotel-reservation-go-api_internal_application_dto.UserProfile"
-                }
-            }
-        },
-        "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.ClientRegisterRequest": {
-            "type": "object",
-            "properties": {
-                "cep": {
-                    "type": "string",
-                    "example": "01310100"
-                },
-                "complement": {
-                    "type": "string",
-                    "example": "Apto 12"
-                },
-                "email": {
-                    "type": "string",
-                    "example": "ana@example.com"
-                },
-                "name": {
-                    "type": "string",
-                    "example": "Ana Silva"
-                },
-                "number": {
-                    "type": "string",
-                    "example": "100"
-                },
-                "password": {
-                    "type": "string",
-                    "example": "secret123"
-                },
-                "phone": {
-                    "type": "string",
-                    "example": "+5511999999999"
-                }
-            }
-        },
-        "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.LoginRequest": {
-            "type": "object",
-            "properties": {
-                "email": {
-                    "type": "string",
-                    "example": "ana@example.com"
-                },
-                "password": {
-                    "type": "string",
-                    "example": "secret123"
-                }
-            }
-        },
-        "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.UserProfile": {
-            "type": "object",
-            "properties": {
-                "created_at": {
-                    "type": "string",
-                    "example": "2026-01-01T00:00:00Z"
-                },
-                "email": {
-                    "type": "string",
-                    "example": "ana@example.com"
-                },
-                "id": {
-                    "type": "integer",
-                    "example": 1
-                },
-                "name": {
-                    "type": "string",
-                    "example": "Ana Silva"
                 }
             }
         },
@@ -652,12 +576,36 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.HealthResponse": {
+        "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.ClientRegisterRequest": {
             "type": "object",
             "properties": {
-                "status": {
+                "cep": {
                     "type": "string",
-                    "example": "ok"
+                    "example": "01310100"
+                },
+                "complement": {
+                    "type": "string",
+                    "example": "Apto 12"
+                },
+                "email": {
+                    "type": "string",
+                    "example": "ana@example.com"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Ana Silva"
+                },
+                "number": {
+                    "type": "string",
+                    "example": "100"
+                },
+                "password": {
+                    "type": "string",
+                    "example": "secret123"
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "+5511999999999"
                 }
             }
         },
@@ -675,6 +623,48 @@ const docTemplate = `{
                 "room_id": {
                     "type": "integer",
                     "example": 1
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.CreateRoomRequest": {
+            "type": "object",
+            "properties": {
+                "bed_count": {
+                    "type": "integer",
+                    "example": 2
+                },
+                "description": {
+                    "type": "string"
+                },
+                "nightly_price_cents": {
+                    "type": "integer",
+                    "example": 15000
+                },
+                "room_number": {
+                    "type": "string",
+                    "example": "101"
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.HealthResponse": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "example": "ok"
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.LoginRequest": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "example": "ana@example.com"
+                },
+                "password": {
+                    "type": "string",
+                    "example": "secret123"
                 }
             }
         },
@@ -724,26 +714,6 @@ const docTemplate = `{
                 },
                 "updated_at": {
                     "type": "string"
-                }
-            }
-        },
-        "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.CreateRoomRequest": {
-            "type": "object",
-            "properties": {
-                "bed_count": {
-                    "type": "integer",
-                    "example": 2
-                },
-                "description": {
-                    "type": "string"
-                },
-                "nightly_price_cents": {
-                    "type": "integer",
-                    "example": 15000
-                },
-                "room_number": {
-                    "type": "string",
-                    "example": "101"
                 }
             }
         },
@@ -807,6 +777,36 @@ const docTemplate = `{
                 },
                 "room_number": {
                     "type": "string"
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation-go-api_internal_application_dto.UserProfile": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-01-01T00:00:00Z"
+                },
+                "email": {
+                    "type": "string",
+                    "example": "ana@example.com"
+                },
+                "id": {
+                    "type": "integer",
+                    "example": 1
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Ana Silva"
+                }
+            }
+        },
+        "github_com_william-franco_hotel-reservation-go-api_internal_infrastructure_http_httputil.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "type": "string",
+                    "example": "invalid request"
                 }
             }
         }
